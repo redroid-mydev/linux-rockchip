@@ -1,0 +1,14 @@
+# udev rules for Android Binder devices
+# Place this file in /etc/udev/rules.d/
+
+# Create binder devices with proper permissions
+KERNEL=="binder", MODE="0666", GROUP="android"
+KERNEL=="hwbinder", MODE="0666", GROUP="android"
+KERNEL=="vndbinder", MODE="0666", GROUP="android"
+
+# Also handle binderfs
+KERNEL=="binder-control", MODE="0666", GROUP="android"
+
+# Create android group if it doesn't exist
+# Run: sudo groupadd -r android
+# Add users to android group: sudo usermod -a -G android $USER
